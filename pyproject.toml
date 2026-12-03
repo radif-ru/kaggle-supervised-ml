@@ -3,8 +3,30 @@ name = "kaggle-supervised-ml"
 version = "0.1.0"
 description = "Классификация нефтегазовых месторождений и регрессия критической температуры сверхпроводников на scikit-learn"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "scikit-learn>=1.9.1",
+    "seaborn>=0.13.2",
+]
 
 [tool.uv]
 package = false
 exclude-newer = "2026-11-25T00:00:00Z"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "nbclient>=0.11.0",
+    "nbconvert>=7.17.2",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
