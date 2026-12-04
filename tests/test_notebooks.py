@@ -80,6 +80,16 @@ class SavedNotebookTest(unittest.TestCase):
                 self.assertIsNone(FORBIDDEN.search(raw))
                 self.assertNotIn("colab", load(name)["metadata"])
 
+    def test_leaderboard_screenshot_attached(self):
+        for name in CASES:
+            with self.subTest(notebook=name):
+                attachments = [
+                    c.get("attachments", {})
+                    for c in load(name)["cells"]
+                    if c["cell_type"] == "markdown"
+                ]
+                self.assertTrue(any("leaderboard.png" in a for a in attachments))
+
 
 class SubmissionFormatTest(unittest.TestCase):
     def test_columns_and_rows(self):
